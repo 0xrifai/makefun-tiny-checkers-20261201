@@ -96,7 +96,7 @@ def r(b,w,k,s,y,g,l):
  for x in l:
   p=[(int(x[i+1])-1)*4+(ord(x[i])-97>>1)for i in range(0,len(x),2)];c=0
   for a,b in zip(p,p[1:]):
-   if abs((a>>2)-(b>>2))==2:c|=1<<((a+b)//2)
+   if abs((a>>2)-(b>>2))==2:c|=1<<((a+b)//2+((a>>2)&1))
   d=1 if not k>>p[0]&1 and(p[-1]>=28 if s==0 else p[-1]<4)else 0
   o.append((p[0]|p[-1]<<5|d<<10|c<<11,x))
  if len(o)==1:return o[0][1]
