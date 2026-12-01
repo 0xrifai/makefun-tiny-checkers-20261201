@@ -1,7 +1,7 @@
 import json as j,os
 from urllib import request as q
 U=os.environ["MAKEFUN_ENV_URL"]
-M=100000;N=8000;A=((1,-1),(1,1),(-1,-1),(-1,1))
+M=100000;N=20000;A=((1,-1),(1,1),(-1,-1),(-1,1))
 V=" )%)!!! \"&&#%(($'++(,//+0111!!! "
 K='"(+%(.+%(.1+.41++14.+1.(%+.(%+("'
 C=(0xF0000000,15)
@@ -95,23 +95,23 @@ def r(b,w,k,s,y,g,l):
  o=[]
  for x in l:
   p=[(int(x[i+1])-1)*4+(ord(x[i])-97>>1)for i in range(0,len(x),2)];c=0
-  for a,b in zip(p,p[1:]):
-   if abs((a>>2)-(b>>2))==2:c|=1<<((a+b)//2+((a>>2)&1))
+  for u,t in zip(p,p[1:]):
+   if abs((u>>2)-(t>>2))==2:c|=1<<((u+t)//2+((u>>2)&1))
   d=1 if not k>>p[0]&1 and(p[-1]>=28 if s==0 else p[-1]<4)else 0
   o.append((p[0]|p[-1]<<5|d<<10|c<<11,x))
  if len(o)==1:return o[0][1]
  B=o[0][1]
  for e in range(1,13):
-  O=0;D=0;a=-M-1;d=[]
+  O=0;D=0;a=-M-1;d=[];C=B
   for v,s0 in o:
    nb,nw,nk=X(b,w,k,s,v)
    q=-R(nb,nw,nk,1-s,e-1,-M-1,-a,1,0 if v>>11 else y+1,g+1)
    if D:break
    d.append((-q,v,s0))
-   if q>a:a=q
+   if q>a:a=q;C=s0
   if D:break
-  d.sort();o=[(v,s0)for _,v,s0 in d];B=o[0][1]
-  if d[0][0]<=-(M-200):break
+  d.sort();o=[(v,s0)for _,v,s0 in d];B=C
+  if a>=M-200:break
  return B
 def o(p,b):
  r=q.Request(U+p,j.dumps(b).encode(),{"content-type":"application/json"})
