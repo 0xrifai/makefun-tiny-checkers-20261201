@@ -1,7 +1,7 @@
 import json as j,os
 from urllib import request as q
 U=os.environ["MAKEFUN_ENV_URL"]
-M=100000;N=20000;A=((1,-1),(1,1),(-1,-1),(-1,1))
+M=100000;N=10000;A=((1,-1),(1,1),(-1,-1),(-1,1))
 V=" )%)!!! \"&&#%(($'++(,//+0111!!! "
 K='"(+%(.+%(.1+.41++14.+1.(%+.(%+("'
 C=(0xF0000000,15)
@@ -101,7 +101,7 @@ def r(b,w,k,s,y,g,l):
   o.append((p[0]|p[-1]<<5|d<<10|c<<11,x))
  if len(o)==1:return o[0][1]
  B=o[0][1]
- for e in range(1,13):
+ for e in range(1,8):
   O=0;D=0;a=-M-1;d=[];C=B
   for v,s0 in o:
    nb,nw,nk=X(b,w,k,s,v)
